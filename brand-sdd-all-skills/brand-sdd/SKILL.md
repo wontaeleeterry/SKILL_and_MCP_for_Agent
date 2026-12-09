@@ -13,7 +13,7 @@ Speckit(Spec-Driven Development)처럼 명세를 단계별로 쌓아 브랜드 �
 |---|---|---|---|
 | 1 | `/brand-discover` | 입력 분석, 모드 결정, 작업 폴더 생성 | |
 | 2 | `/brand-clarify` | 핵심 질문으로 모호함 해소 | |
-| 3 | `/brand-research` | 웹 검색: 경쟁사·클리셰·트렌드 | |
+| 3 | `/brand-research` | 웹 검색 조사 + SWOT 분석, 전략 방향 | |
 | 4 | `/brand-constitution` | 미션·가치·성격·금기 확정 | ✅ |
 | 5 | `/brand-name` | 이름 후보 → 평가 → 스크리닝 → 확정 | ✅ |
 | 6 | `/brand-story` | 브랜드 스토리, 비주얼 모티프 | |

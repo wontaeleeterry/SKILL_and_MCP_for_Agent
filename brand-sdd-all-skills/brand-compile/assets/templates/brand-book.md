@@ -1,12 +1,17 @@
 # {브랜드명} Brand Book
 {슬로건} · {원라이너}
 
-## 1. Brand Essence (constitution 요약)
-## 2. Name (표기, 유래, 스크리닝 결과와 고지)
-## 3. Story (원라이너 / 짧은 / 긴)
-## 4. Identity (슬로건 · 톤 · 컬러 · 타이포 · 무드 · 키워드)
-## 5. Logo (확정 컨셉 · 영문 프롬프트 세트 · SVG 스케치 목록 · 고지문)
-## 6. Next Steps
+## 1. Market & SWOT (research 요약)
+- 경쟁 구도 한 단락
+- SWOT 2x2 (각 2~3개)
+- 1순위 전략 방향 / 포지셔닝 공백
+
+## 2. Brand Essence (constitution 요약)
+## 3. Name (표기, 유래, 스크리닝 결과와 고지)
+## 4. Story (원라이너 / 짧은 / 긴)
+## 5. Identity (슬로건 · 톤 · 컬러 · 타이포 · 무드 · 키워드)
+## 6. Logo (확정 컨셉 · 영문 프롬프트 세트 · SVG 스케치 목록 · 고지문)
+## 7. Next Steps
 - [ ] 상표 검색·출원 확인 (KIPRIS 등)
 - [ ] 도메인·SNS 핸들 확인
 - [ ] 로고 이미지 생성 및 디자이너 검수

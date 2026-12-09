@@ -9,9 +9,9 @@ description: 브랜드 개발 워크플로우 4단계(Brand SDD, 승인 게이�
 
 ## 이 단계에서 할 일 (`/brand-constitution`) ✅ 승인 게이트
 
-1. `brand/01-discover.md`, `brand/02-research.md`, `brand/state.md`를 읽는다. research가 없으면 `/brand-research`를 먼저 안내한다.
+1. `brand/01-discover.md`, `brand/02-research.md`(SWOT, TOWS 전략 방향, 1순위 포지셔닝 공백 포함), `brand/state.md`를 읽는다. research가 없으면 `/brand-research`를 먼저 안내한다.
 2. `references/03-constitution.md`를 읽고 작성 항목과 게이트 절차를 따른다.
-3. `assets/templates/constitution.md` 구조로 `brand/03-constitution.md`를 작성한다(승인 상태는 pending).
+3. `assets/templates/constitution.md` 구조로 `brand/03-constitution.md`를 작성한다(승인 상태는 pending). 핵심 가치는 SWOT의 강점에, 포지셔닝은 SO 전략과 1순위 공백 가설에, 금기는 WT 전략과 클리셰에 근거를 둔다.
 4. 대화창에 요약(한 문장 정의, 핵심 가치, 성격, 금기)을 보여주고 **확정 / 수정 / 방향 재검토** 중 선택하게 한다.
 5. 확정 응답을 받으면 파일의 승인 상태와 `state.md`를 `approved`로 갱신한다. 수정 요청이면 이 파일만 고치고 다시 확인받는다. 승인 전에는 다음 단계를 안내하지 않는다.
 

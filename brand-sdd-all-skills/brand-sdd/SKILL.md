@@ -13,7 +13,7 @@ Speckit(Spec-Driven Development)처럼 명세를 단계별로 쌓아 브랜드 �
 |---|---|---|---|
 | 1 | `/brand-discover` | 입력 분석, 모드 결정, 작업 폴더 생성 | |
 | 2 | `/brand-clarify` | 핵심 질문으로 모호함 해소 | |
-| 3 | `/brand-research` | 웹 검색 조사 + SWOT 분석, 전략 방향 | |
+| 3 | `/brand-research` | 웹 검색 조사 + (주소가 있으면) 주변 경쟁 분석 + SWOT 분석, 전략 방향 | |
 | 4 | `/brand-constitution` | 미션·가치·성격·금기 확정 | ✅ |
 | 5 | `/brand-name` | 이름 후보 → 평가 → 스크리닝 → 확정 | ✅ |
 | 6 | `/brand-story` | 브랜드 스토리, 비주얼 모티프 | |
@@ -26,7 +26,7 @@ Speckit(Spec-Driven Development)처럼 명세를 단계별로 쌓아 브랜드 �
 ## 이 명령이 하는 일
 
 1. 사용자가 `/brand-sdd`를 입력하면 위 표를 보여주고, 아이디어가 있으면 `/brand-discover <아이디어 한 줄>`로 시작하라고 안내한다.
-2. `/brand-status` 또는 현황 질문이면 `/mnt/user-data/outputs/brand/state.md`(없으면 `/mnt/user-data/uploads/`)를 읽어 다음을 요약한다: 모드, 단계별 상태(pending/done/approved), 확정 결정(이름·슬로건·HEX·로고 안), `[가정]` 목록, **다음에 실행할 명령**. 파일이 없으면 아직 시작 전이라고 알리고 `/brand-discover`를 안내한다.
+2. `/brand-status` 또는 현황 질문이면 `/mnt/user-data/outputs/brand/state.md`(없으면 `/mnt/user-data/uploads/`)를 읽어 다음을 요약한다: 모드, 입지(주소가 있으면 지역과 조사 반경), 단계별 상태(pending/done/approved), 확정 결정(이름·슬로건·HEX·로고 안), `[가정]` 목록, **다음에 실행할 명령**. 파일이 없으면 아직 시작 전이라고 알리고 `/brand-discover`를 안내한다.
 3. 수정 요청(예: "이름을 바꾸고 싶다")이면 해당 단계 명령을 다시 실행하도록 안내하고, 영향받는 하위 단계(이름 변경 → story, identity, logo, compile)를 알려 준다.
 
 이 스킬은 안내·현황 확인만 하며 브랜드 산출물을 직접 만들지 않는다.
@@ -34,4 +34,5 @@ Speckit(Spec-Driven Development)처럼 명세를 단계별로 쌓아 브랜드 �
 ## 사용 팁
 - 한 대화 안에서 단계를 이어 입력하면 파일이 같은 작업 폴더에 쌓인다. 새 대화에서 이어갈 때는 이전 `brand/` 폴더의 파일을 첨부한다.
 - 빠른 모드는 질문이 적고 가정이 많으며, 정밀 모드는 질문과 조사가 많다. 모드는 `/brand-discover`에서 정한다.
+- 입력에 주소(오프라인 매장·작업실 위치)를 포함하면 `/brand-research`가 주변 경쟁 업체를 분석한다. 주소가 없거나 온라인 전용이면 생략된다.
 - 상표·도메인 검색은 사전 스크리닝이며 최종 확인은 KIPRIS, WIPO, 변리사를 통해야 한다.

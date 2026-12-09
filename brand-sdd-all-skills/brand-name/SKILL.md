@@ -12,7 +12,7 @@ description: 브랜드 개발 워크플로우 5단계(Brand SDD, 승인 게이�
 1. `brand/03-constitution.md`, `brand/02-research.md`, `brand/state.md`를 읽는다. constitution이 없거나 미승인이면 `/brand-constitution`을 먼저 안내한다.
 2. `references/04-name.md`를 읽고 6단계 절차(전략 → 후보 15~20개 → 평가 → 웹 스크리닝 → 최종 3안 → 게이트)를 따른다.
 3. 사용자가 이미 이름을 정해 왔다면(명령 뒤에 적었거나 discover에 기록됨) 생성 대신 검증 모드로 전환한다.
-4. `assets/templates/name-candidates.md` 구조로 `brand/04-name.md`를 작성한다. 스크리닝은 반드시 사전 스크리닝 고지문을 포함한다.
+4. `assets/templates/name-candidates.md` 구조로 `brand/04-name.md`를 작성한다. research에 주변 업체 목록이 있으면 반경 안의 동일·유사 상호도 스크리닝에 포함한다. 스크리닝은 반드시 사전 스크리닝 고지문을 포함한다.
 5. 최종 3안과 추천을 보여주고 **선택 / 일부 수정 / 재생성**을 묻는다.
 6. 사용자가 이름을 확정하면 `04-name.md`와 `state.md`를 `approved`로 갱신하고 확정 이름(한글/영문 표기)을 기록한다.
 

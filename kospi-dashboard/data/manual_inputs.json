@@ -1,0 +1,24 @@
+{
+  "entries": [
+    {
+      "date": "2026-12-15",
+      "foreign_kospi": -10000,
+      "institution_kospi": null,
+      "foreign_kosdaq": null,
+      "vkospi": null,
+      "customer_deposits": null,
+      "margin_balance": null,
+      "note": "코스피 5,000선 붕괴일. 외국인 8거래일 연속 순매도, 당일 약 1조 원 순매도 (한국경제·머니투데이 12/15)"
+    },
+    {
+      "date": "2026-12-23",
+      "foreign_kospi": 70,
+      "institution_kospi": 9600,
+      "foreign_kosdaq": -860,
+      "vkospi": null,
+      "customer_deposits": 87.19,
+      "margin_balance": 25.85,
+      "note": "미래대응기금 운용 개시일. 외국인 14거래일 만에 순매수 전환, 기관 약 9,600억 순매수 (dal02stock·머니레시피 12/23)"
+    }
+  ]
+}

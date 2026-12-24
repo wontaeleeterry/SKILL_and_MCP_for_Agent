@@ -1,0 +1,91 @@
+# KOSPI Regime Dashboard — 점수 규칙 정의
+# 칼럼 "거시와 미시 사이 — 코스피는 예측되는가?" (2026-12-24)의 분기점·시나리오 트리거를 코드화한 것.
+# 규칙 변경은 코드 수정 없이 이 파일만 고치면 반영된다.
+
+thresholds:
+  # 환율 분기점 (칼럼 2-1)
+  fx:
+    stable: 1300      # 이하: 안정 상단
+    warn: 1350        # 경고선 (현재 방어선)
+    high: 1400        # 고환율 레짐 진입
+    crisis: 1450      # 위기 경보 (당국 개입 레벨)
+  # 미 10년물 (칼럼 2-2)
+  us10y:
+    friendly: 4.0     # 이하: 위험자산 친화
+    sensitive: 4.5    # 성장주 민감 구간
+    danger: 5.0       # 전면 경계 레벨
+  # 유가 (칼럼 2-4)
+  wti:
+    low: 70
+    high: 90
+    crisis: 100
+  # 변동성 (칼럼 2-5)
+  vkospi:
+    calm: 20
+    fear: 25
+    crisis: 30
+  # 코스피 레벨 (칼럼 2-5)
+  kospi:
+    support: 5000
+    resistance: 5500
+
+scoring:
+  tomorrow:
+    sox:              # SOX-반도체 상관 0.41~0.44, 동방향 58~62%
+      flat_pct: 1.0   # ±1% 미만은 중립
+      up: 3
+      down: -3
+    nasdaq: {up: 1.5, down: -1.5}
+    sp500: {up: 1.0, down: -1.0}
+    fx_day:           # 전일 대비 5원 이상 변동을 유의 변동으로 간주
+      big_move_won: 5
+      down: 1.5       # 환율 하락(원화 강세) → 플러스
+      up: -1.5
+    foreign_transition: 2.0   # 외국인 수급 부호 전환 (칼럼 2-5)
+    foreign_streak: {days: 3, points: 1.0}
+    vkospi_points: [1.0, 0.0, -1.0, -2.0]   # [calm 미만, calm~fear, fear~crisis, crisis 이상]
+    clamp: [-10, 10]
+
+  this_week:
+    foreign_sustained: {days: 2, points: 3.0}   # 2거래일 이상 연속 같은 방향
+    foreign_weekly_sum: {threshold_won_eok: 5000, points: 2.0}  # 주간 누적 ±5,000억
+    us10y_trend:        # 주중 10년물 추세 (포인트 기준)
+      lookback_days: 5
+      flat_pt: 0.05
+      down: 2.0
+      up: -2.0
+    fx_level_points: [2.0, 0.0, -2.0, -3.0]   # [stable(1,300) 미만, stable~warn(1,350), warn~high(1,400), high 이상]
+    institution_points: {up: 1.5, down: -1.5}
+    event_discount: 0.5       # 이번 주 주요 이벤트 1건당 불확실성 할인
+    clamp: [-10, 10]
+
+  next_week:
+    us10y_regime_points: [3.0, 1.5, -1.5, -3.0]   # [<friendly, friendly~sensitive, sensitive~danger, danger 이상]
+    cycle_points:       # 미 기준금리 사이클 (사이드바 수동 선택)
+      "인상 사이클 유지": -2.0
+      "피벗 (긴축 종료)": 0.0
+      "인하 사이클": 2.0
+    fx_regime_points: [2.0, 0.0, -2.0, -3.0]      # [<stable, stable~high, high~crisis, crisis 이상]
+    wti_points: [0.0, 0.0, -1.0, -2.0]            # [low(70) 미만, low~high(90), high~crisis(100), crisis 이상]
+                                                  # 유가는 공급 주도 고유가만 코스피에 음(-)으로 작동한다고 가정 (칼럼 2-4)
+    vix_points: [1.0, 0.0, -1.0]                  # [calm 미만, calm~fear, fear 이상]
+    clamp: [-10, 10]
+
+  # 위험 동시 악화 시 전 시점 점수 강제 상한 (칼럼: "붕괴 리스크 구간" 판정)
+  danger_cap:
+    score: -8
+    require_all: true   # 아래 조건 전부 충족 시 발동
+    conditions:
+      fx_at_or_above: 1400
+      us10y_at_or_above: 5.0
+      vkospi_at_or_above: 25
+
+badge:
+  positive_at: 4
+  negative_at: -4
+
+regime:
+  cycle_options:
+    - "인상 사이클 유지"
+    - "피벗 (긴축 종료)"
+    - "인하 사이클"
